@@ -1,0 +1,67 @@
+{
+  "name": "codex-usage",
+  "displayName": "Codex Usage",
+  "description": "See the percentage used of your Codex 5-hour and weekly allowances in the status bar.",
+  "version": "0.1.8",
+  "publisher": "local-tools",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "extensionKind": ["ui"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./src/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Codex Usage",
+      "properties": {
+        "codexUsage.executable": {
+          "type": "string",
+          "default": "codex",
+          "scope": "application",
+          "description": "Codex CLI executable name or absolute path."
+        },
+        "codexUsage.refreshIntervalMinutes": {
+          "type": "integer",
+          "default": 5,
+          "minimum": 1,
+          "maximum": 60,
+          "scope": "application",
+          "description": "How often to refresh Codex usage, in minutes."
+        },
+        "codexUsage.paceGreenThrough": {
+          "type": "number",
+          "default": 5,
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "scope": "application",
+          "description": "Overuse in percentage points at which the dot reaches light green."
+        },
+        "codexUsage.paceYellowAt": {
+          "type": "number",
+          "default": 10,
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "scope": "application",
+          "description": "Overuse in percentage points at which the dot reaches yellow."
+        },
+        "codexUsage.paceRedAt": {
+          "type": "number",
+          "default": 20,
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "scope": "application",
+          "description": "Overuse in percentage points at which the dot reaches red. Orange falls halfway between the yellow and red thresholds."
+        },
+        "codexUsage.paceDeepRedAt": {
+          "type": "number",
+          "default": 30,
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "scope": "application",
+          "description": "Overuse in percentage points at which the dot reaches deep red."
+        }
+      }
+    }
+  }
+}
